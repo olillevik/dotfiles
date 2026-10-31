@@ -1,6 +1,6 @@
 Upstream: https://github.com/mattpocock/skills
-Commit: 59db609eb1e18aaf59b63284d0e52255aff0c63c
-Committed: 2026-10-27T07:44:12Z
+Commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+Committed: 2026-10-31T14:23:30Z
 
 Files under this folder are copied from the commit above by scripts/update-upstream.sh.
 Do not edit them by hand.
