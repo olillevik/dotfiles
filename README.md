@@ -34,6 +34,10 @@ Clone this repository, then run the `set-up-my-plugin` skill from that checkout 
 
 Run the `set-up-hooks` skill once in each clone you commit from. It installs a `commit-msg` hook that removes Claude and Copilot co-author lines, and a `pre-commit` hook that runs the repo's tests when it has any. The hooks live in that clone only, and the skill never changes `core.hooksPath`.
 
+## Set up GitHub for a repository
+
+Run the `set-up-github` skill once in each GitHub repository you want to manage, as an admin of that repository. It sets squash-only merges with the PR title as the commit title, deletes head branches on merge, and adds a `trunk-based` ruleset to the default branch that requires a pull request. If the repository has CI, it also requires the checks you choose and an up-to-date branch. The skill shows a dry run first and asks before it changes anything.
+
 ## Update
 
 After you push changes, update the installed plugins:
