@@ -1,6 +1,6 @@
 ## Communication
 
-Use plain, everyday language. Keep sentences short, and keep responses short and sweet.
+Use plain, everyday language. Keep sentences short, and keep responses brief.
 
 ## Alignment
 
