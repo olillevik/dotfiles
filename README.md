@@ -1,37 +1,17 @@
-# Dotfiles & Shared Skills
+# Dotfiles
 
-This repository holds `AGENTS.md`, `docs/coding-principles.md`, and shared skills for GitHub Copilot CLI and Claude Code in `plugins/my-plugin`:
+Starter `AGENTS.md` + `docs/coding-principles.md` for other repos, plus `skills/sopra-steria-brand`.
 
-- `wizard`
-- `sopra-steria-brand`
-
-## Install the plugin
-
-Claude Code:
+## Install skills
 
 ```bash
-claude plugin marketplace add olillevik/dotfiles
-claude plugin install my-plugin@dotfiles
+# From this repo
+npx skills add olillevik/dotfiles --skill sopra-steria-brand
+
+# Useful external skills
+npx skills add mattpocock/skills --skill wizard
+npx skills add mattpocock/skills --skill grill-me
 ```
 
-If you registered an earlier checkout of this repository as a marketplace, remove it first with `claude plugin marketplace remove dotfiles`.
-
-Copilot CLI:
-
-```bash
-copilot plugin install olillevik/dotfiles:plugins/my-plugin
-```
-
-Start a new session afterwards.
-
-## Update
-
-After you push changes, update the installed plugins:
-
-```bash
-claude plugin marketplace update dotfiles
-claude plugin update my-plugin@dotfiles
-copilot plugin update my-plugin
-```
-
-Then restart Claude Code and start a new Copilot CLI session.
+- [wizard](https://www.skills.sh/mattpocock/skills/wizard)
+- [grill-me](https://www.skills.sh/mattpocock/skills/grill-me)
