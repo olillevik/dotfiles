@@ -4,10 +4,10 @@ Starter `AGENTS.md` + `docs/coding-principles.md` for other repos.
 
 ## Development skills over MCP
 
-Connect a Streamable HTTP MCP client to `https://dotfiles-skills.<subdomain>.workers.dev/mcp`.
-Replace `<subdomain>` with the account's Workers subdomain. Each tool takes no arguments
-and returns instructions and the shared coding principles. The agent runs the workflow
-in your checkout with your permissions. The public Worker has no GitHub credentials.
+Connect a Streamable HTTP MCP client to `https://dotfiles.olillevik.workers.dev/mcp`.
+Each tool takes no arguments and returns instructions and the shared coding principles.
+The agent runs the workflow in your checkout with your permissions. The public Worker
+has no GitHub credentials.
 
 | Tool | Example request |
 | --- | --- |
