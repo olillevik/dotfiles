@@ -2,6 +2,43 @@
 
 Starter `AGENTS.md` + `docs/coding-principles.md` for other repos.
 
+## Development skills over MCP
+
+Connect a Streamable HTTP MCP client to `https://dotfiles-skills.<subdomain>.workers.dev/mcp`.
+Replace `<subdomain>` with the account's Workers subdomain. Each tool takes no arguments
+and returns instructions and the shared coding principles. The agent runs the workflow
+in your checkout with your permissions. The public Worker has no GitHub credentials.
+
+| Tool | Example request |
+| --- | --- |
+| [`solve`](skills/solve/SKILL.md) | Use solve to plan and implement a fix for the duplicate emails, then open a PR. |
+| [`review-loop`](skills/review-loop/SKILL.md) | Use review-loop on PR #42. Post findings and watch for fixes. Ask before approving. |
+
+Monitoring needs a running agent with a watch or scheduling feature. The Worker
+doesn't keep watching after the agent stops. Auto-approval requires explicit
+permission for the specific PR.
+
+### Run locally
+
+Use Node.js 24. Run `npm ci`, then `npm run dev` and connect to
+`http://localhost:8787/mcp`. Run `npm test` and `npm run typecheck` before publishing.
+`npm run deploy -- --dry-run` checks the Worker bundle without uploading it.
+
+### Publish and update
+
+Connect this repo to [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/).
+Use the repo root, production branch `main`, build command `npm test && npm run typecheck`
+and deploy command `npm run deploy`. For a manual deploy, run `npx wrangler login`
+and `npm run deploy`.
+
+Add a self-contained `skills/<name>/SKILL.md` with YAML `name` (matching the folder)
+and `description` (when to use it), followed by the instructions. No registry edits
+are needed. Only these Markdown files and `docs/coding-principles.md` are bundled
+as skill content. Keep them public and free of secrets.
+
+After deployment, the next tool call returns the updated instructions. Refresh
+the client's tool list or reconnect to pick up new tools or changed descriptions.
+
 ## Install skills
 
 ```bash

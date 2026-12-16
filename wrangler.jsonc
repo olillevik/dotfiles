@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dotfiles-skills",
+  "main": "mcp/worker.ts",
+  "compatibility_date": "2026-07-28",
+  "build": {
+    "command": "npm run build",
+    "watch_dir": ["skills", "docs", "mcp/build.mjs"]
+  }
+}
