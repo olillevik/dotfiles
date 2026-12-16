@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "dotfiles-skills",
+  "name": "dotfiles",
   "main": "mcp/server.ts",
   "compatibility_date": "2026-07-28",
   "build": {
