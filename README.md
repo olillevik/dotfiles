@@ -12,11 +12,11 @@ in your checkout with your permissions. The public Worker has no GitHub credenti
 | Tool | Example request |
 | --- | --- |
 | [`solve`](skills/solve/SKILL.md) | Use solve to plan and implement a fix for the duplicate emails, then open a PR. |
-| [`review-loop`](skills/review-loop/SKILL.md) | Use review-loop on PR #42. Post findings and watch for fixes. Ask before approving. |
+| [`approval-loop`](skills/approval-loop/SKILL.md) | Use approval-loop on PR #42. Review it, verify fixes and approve when clear. |
 
-Monitoring needs a running agent with a watch or scheduling feature. The Worker
-doesn't keep watching after the agent stops. Auto-approval requires explicit
-permission for the specific PR.
+`approval-loop` automatically approves the reviewed commit when no blockers remain
+and required checks pass, even on the first review. It never merges the PR.
+Monitoring needs a running agent with a watch or scheduling feature.
 
 ### Run locally
 

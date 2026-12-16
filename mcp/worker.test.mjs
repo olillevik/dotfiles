@@ -30,7 +30,7 @@ test("discovers every skill without loading its instructions into the tool list"
 
 test("returns only the chosen workflow and the shared coding principles", async () => {
   const principles = readFileSync("docs/coding-principles.md", "utf8").trim();
-  for (const name of ["solve", "review-loop"]) {
+  for (const name of ["solve", "approval-loop"]) {
     const { result } = await rpc("tools/call", { name, arguments: {} });
     const source = readFileSync(`skills/${name}/SKILL.md`, "utf8");
     const instructions = source.split(/^---\r?$/m).slice(2).join("---").trim();
