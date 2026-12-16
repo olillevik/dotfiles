@@ -10,6 +10,12 @@ For ambiguous or high-stakes changes, list open decisions with a recommended def
 
 When writing, changing, or reviewing code, read `docs/coding-principles.md` first.
 
+## Code review
+
+Report only material regressions or unmet requirements caused by the change. Point to the changed code and explain when it fails and why it matters. Skip style nits, speculation, and duplicates.
+
+On re-review, verify prior blockers and focus on what changed. If nothing qualifies, say so and stop.
+
 ## Commits
 
 Use one imperative subject line, no body, and no trailers.
