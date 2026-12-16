@@ -23,9 +23,17 @@ Monitoring needs a running agent with a watch or scheduling feature.
 
 ### Run locally
 
-Use Node.js 24. Run `npm ci`, then `npm run dev` and connect to
-`http://localhost:8787/mcp`. Run `npm test` and `npm run typecheck` before publishing.
-`npm run deploy -- --dry-run` checks the Worker bundle without uploading it.
+Use Node.js 24.4 or later. Run `npm ci`, then `npm run dev` and connect to
+`http://localhost:8787/mcp`.
+
+`npm test` starts a temporary local Worker, checks the MCP handshake, lists and
+calls every skill over HTTP, then stops the server. No separate dev server is needed.
+`npm run typecheck` checks types. `npm run deploy -- --dry-run` checks the bundle
+without uploading it.
+
+To enable the pre-commit hook once per clone, run `git config --local core.hooksPath .githooks`.
+It runs the tests and typecheck against the staged files using the installed
+dependencies. Either failure blocks the commit.
 
 ### Publish and update
 
