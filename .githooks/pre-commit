@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+import { execFileSync } from "node:child_process";
+import { mkdtempDisposableSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+// Test the index, not any unstaged edits in the working tree.
+using snapshot = mkdtempDisposableSync(join(tmpdir(), "dotfiles-check-"));
+execFileSync("git", ["checkout-index", "--all", `--prefix=${snapshot.path}/`]);
+symlinkSync(resolve("node_modules"), join(snapshot.path, "node_modules"), "dir");
+const options = { cwd: snapshot.path, stdio: "inherit" };
+execFileSync("npm", ["test"], options);
+execFileSync("npm", ["run", "typecheck"], options);
