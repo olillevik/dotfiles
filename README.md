@@ -14,6 +14,9 @@ in your checkout with your permissions. The public Worker has no GitHub credenti
 | [`solve`](skills/solve/SKILL.md) | Use solve to plan and implement a fix for the duplicate emails, then open a PR. |
 | [`approval-loop`](skills/approval-loop/SKILL.md) | Use approval-loop on PR #42. Review it, verify fixes and approve when clear. |
 
+`solve` follows the PR and fixes verified, in-scope findings. For anything it
+skips, it asks before posting a reply. Automatic merging is opt-in during planning.
+
 `approval-loop` automatically approves the reviewed commit when no blockers remain
 and required checks pass, even on the first review. It never merges the PR.
 Monitoring needs a running agent with a watch or scheduling feature.
