@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dotfiles-skills",
-  "main": "cloudflare/worker.ts",
+  "main": "mcp/server.ts",
   "compatibility_date": "2026-07-28",
   "build": {
     "command": "npm run build",

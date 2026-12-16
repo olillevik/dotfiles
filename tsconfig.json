@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["mcp/*.ts", "cloudflare/*.ts"]
+  "include": ["mcp/*.ts"]
 }

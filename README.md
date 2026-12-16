@@ -23,10 +23,9 @@ Monitoring needs a running agent with a watch or scheduling feature.
 
 ### Server and hosting
 
-[`mcp/server.ts`](mcp/server.ts) registers the skills and handles MCP requests
-using standard Web `Request` and `Response` objects. It has no Cloudflare dependency.
-[`cloudflare/worker.ts`](cloudflare/worker.ts) checks the path, origin and method
-before handing requests to the server. `wrangler.jsonc` configures deployment.
+[`mcp/server.ts`](mcp/server.ts) serves the skills at `/mcp` using standard Web
+`Request` and `Response` objects. `wrangler.jsonc` points directly to its `fetch`
+handler. The server has no Cloudflare dependency.
 
 ### Run locally
 
