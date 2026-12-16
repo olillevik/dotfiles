@@ -9,7 +9,7 @@ let server;
 let nextId = 1;
 
 before(async () => {
-  server = await unstable_dev("mcp/worker.ts", {
+  server = await unstable_dev("cloudflare/worker.ts", {
     local: true,
     ip: "127.0.0.1",
     port: 0,

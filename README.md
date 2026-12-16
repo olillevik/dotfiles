@@ -21,6 +21,13 @@ skips, it asks before posting a reply. Automatic merging is opt-in during planni
 and required checks pass, even on the first review. It never merges the PR.
 Monitoring needs a running agent with a watch or scheduling feature.
 
+### Server and hosting
+
+[`mcp/server.ts`](mcp/server.ts) registers the skills and handles MCP requests
+using standard Web `Request` and `Response` objects. It has no Cloudflare dependency.
+[`cloudflare/worker.ts`](cloudflare/worker.ts) checks the path, origin and method
+before handing requests to the server. `wrangler.jsonc` configures deployment.
+
 ### Run locally
 
 Use Node.js 24.4 or later. Run `npm ci`, then `npm run dev` and connect to

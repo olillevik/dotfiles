@@ -6,7 +6,7 @@
     "build": "node mcp/build.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node --test mcp/*.test.mjs",
+    "test": "node --test cloudflare/*.test.mjs",
     "typecheck": "npm run build && tsc --noEmit"
   },
   "dependencies": {
